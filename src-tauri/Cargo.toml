@@ -1,0 +1,34 @@
+[package]
+name = "blonde-lite"
+version = "0.1.0"
+description = "Lightning-fast AI-powered IDE"
+authors = ["Amardeep <amarbavi12345@gmail.com>"]
+license = "MIT"
+repository = "https://github.com/cerekinorg/blond_ide"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "1.5", features = [] }
+
+[dependencies]
+tauri = { version = "1.5", features = ["dialog-all", "fs-all", "shell-open", "window-all"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1", features = ["full"] }
+anyhow = "1.0"
+log = "0.4"
+env_logger = "0.10"
+
+# JSON-RPC client for BlondE server
+jsonrpc-core = "18.0"
+jsonrpc-core-client = "18.0"
+
+# File system watcher
+notify = "6.1"
+
+# Lua plugin runtime
+mlua = { version = "0.9", features = ["lua54", "async", "send"] }
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
